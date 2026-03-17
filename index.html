@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💕 Dành cho em yêu</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink-deep: #e91e8c;
+    --pink-mid: #f06292;
+    --pink-light: #fce4ec;
+    --pink-pale: #fff0f6;
+    --accent: #ff80ab;
+    --white: #fff;
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+    cursor: none;
+  }
+
+  /* ===== SCENE 1 ===== */
+  #scene1 {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #ffd6e8 0%, #ffb3d1 40%, #ff8fc6 100%);
+    transition: opacity 0.8s ease;
+    z-index: 10;
+  }
+
+  /* Floating blobs */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.45;
+    animation: blobMove 8s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  .blob1 { width:380px; height:380px; background:#ff69b4; top:-100px; left:-120px; animation-delay:0s; }
+  .blob2 { width:300px; height:300px; background:#ff1493; bottom:-80px; right:-80px; animation-delay:-3s; }
+  .blob3 { width:220px; height:220px; background:#ffb6c1; top:40%; left:60%; animation-delay:-5s; }
+  @keyframes blobMove {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(30px,40px) scale(1.08); }
+  }
+
+  /* Stars / sparkles bg */
+  .sparkle-bg {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .sp { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.8);
+    animation: twinkle 2.5s ease-in-out infinite; }
+  @keyframes twinkle {
+    0%,100% { opacity:0; transform: scale(0.5); }
+    50%      { opacity:1; transform: scale(1.2); }
+  }
+
+  /* Bear */
+  .bear-wrap {
+    position: relative; z-index: 2;
+    animation: bearBounce 2s ease-in-out infinite;
+  }
+  @keyframes bearBounce {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50%      { transform: translateY(-12px) rotate(2deg); }
+  }
+  .bear { font-size: 100px; line-height: 1; display: block; filter: drop-shadow(0 6px 18px rgba(233,30,140,0.3)); }
+
+  /* Title */
+  .title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(233,30,140,0.5);
+    margin: 18px 0 6px;
+    letter-spacing: 1px;
+    animation: fadeUp 1s ease both;
+    position: relative; z-index: 2;
+    text-align: center; padding: 0 16px;
+  }
+  .subtitle {
+    font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 36px;
+    letter-spacing: 2px;
+    animation: fadeUp 1.2s ease both;
+    position: relative; z-index: 2;
+    text-align: center;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(20px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  /* Buttons */
+  .btn-group {
+    display: flex; gap: 20px; align-items: center;
+    position: relative; z-index: 2; flex-wrap: wrap; justify-content: center;
+  }
+
+  #btn-yes {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    background: linear-gradient(135deg, #e91e8c, #ff4db8);
+    color: #fff;
+    border: none;
+    padding: 16px 34px;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    cursor: none;
+    box-shadow: 0 6px 28px rgba(233,30,140,0.45), 0 0 0 4px rgba(255,255,255,0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.5px;
+    animation: pulse 2s ease-in-out infinite;
+    transform-origin: center;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 6px 28px rgba(233,30,140,0.45), 0 0 0 4px rgba(255,255,255,0.3); }
+    50%      { box-shadow: 0 6px 36px rgba(233,30,140,0.7), 0 0 0 8px rgba(255,255,255,0.15); }
+  }
+  #btn-yes:hover { transform: scale(1.06) !important; }
+
+  #btn-no {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    background: rgba(255,255,255,0.35);
+    color: #c2185b;
+    border: 2px solid rgba(255,255,255,0.7);
+    padding: 14px 28px;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: none;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.5px;
+  }
+  #btn-no:hover { background: rgba(255,255,255,0.5); }
+
+  /* Custom cursor */
+  #cursor {
+    position: fixed; pointer-events: none; z-index: 9999;
+    font-size: 20px; transform: translate(-50%,-50%);
+    transition: font-size 0.1s;
+    filter: drop-shadow(0 0 4px rgba(233,30,140,0.6));
+  }
+
+  /* Floating hearts on scene 1 */
+  .float-heart {
+    position: absolute; font-size: 20px; pointer-events: none;
+    animation: floatUp linear forwards;
+    z-index: 1;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateX(0) scale(1); opacity:0.9; }
+    50%  { transform: translateX(var(--drift)) scale(1.1); opacity:0.7; }
+    100% { transform: translateX(calc(var(--drift)*2)) translateY(-100vh) scale(0.5); opacity:0; }
+  }
+
+  /* ===== SCENE 2 — Heart Rain ===== */
+  #scene2 {
+    position: fixed; inset: 0;
+    display: none; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: linear-gradient(160deg, #1a0012 0%, #3d0030 50%, #6b0040 100%);
+    z-index: 5; overflow: hidden;
+  }
+  #scene2.active { display: flex; }
+
+  .rain-heart {
+    position: absolute; top: -60px;
+    font-size: var(--s);
+    animation: rainFall linear infinite;
+    animation-duration: var(--dur);
+    animation-delay: var(--del);
+    opacity: 0.85;
+    filter: drop-shadow(0 0 6px rgba(255,100,180,0.6));
+  }
+  @keyframes rainFall {
+    0%   { transform: translateY(0) rotate(0deg) scale(1); opacity:0.9; }
+    80%  { opacity: 0.8; }
+    100% { transform: translateY(110vh) rotate(360deg) scale(0.6); opacity:0; }
+  }
+
+  .love-msg {
+    position: relative; z-index: 20;
+    text-align: center; padding: 0 24px;
+    animation: msgAppear 1.2s cubic-bezier(.34,1.56,.64,1) both;
+  }
+  @keyframes msgAppear {
+    from { transform: scale(0.3) rotate(-10deg); opacity:0; }
+    to   { transform: scale(1) rotate(0deg); opacity:1; }
+  }
+  .love-msg .big-heart { font-size: 90px; display: block; animation: heartbeat 1.4s ease-in-out infinite; }
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    14%     { transform: scale(1.25); }
+    28%     { transform: scale(1); }
+    42%     { transform: scale(1.15); }
+    70%     { transform: scale(1); }
+  }
+  .love-msg h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.2rem, 7vw, 4rem);
+    color: #ffb3d9;
+    text-shadow: 0 0 30px rgba(255,80,180,0.8), 0 2px 8px rgba(0,0,0,0.4);
+    margin: 10px 0 8px;
+    line-height: 1.2;
+  }
+  .love-msg p {
+    font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+    color: rgba(255,200,230,0.9);
+    letter-spacing: 1.5px;
+  }
+
+  /* Glow ring */
+  .glow-ring {
+    position: absolute; border-radius: 50%;
+    border: 2px solid rgba(255,100,180,0.2);
+    animation: ringExpand 3s ease-out infinite;
+    pointer-events: none; z-index: 0;
+  }
+  @keyframes ringExpand {
+    0%   { width:80px; height:80px; opacity:0.8; }
+    100% { width:600px; height:600px; opacity:0; }
+  }
+
+  /* Particles on click in scene1 */
+  .click-burst {
+    position: fixed; pointer-events: none; z-index: 9998;
+    font-size: 18px;
+    animation: burst 0.8s ease forwards;
+  }
+  @keyframes burst {
+    0%   { transform: translate(0,0) scale(1); opacity:1; }
+    100% { transform: translate(var(--bx), var(--by)) scale(0); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor">💕</div>
+
+<!-- SCENE 1 -->
+<div id="scene1">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+  <div class="sparkle-bg" id="sparkleBg"></div>
+
+  <div class="bear-wrap">
+    <span class="bear" id="mainBear">🐻</span>
+  </div>
+
+  <h1 class="title">Anh muốn hỏi em một điều… 🌸</h1>
+  <p class="subtitle">✨ Em có yêu anh không? ✨</p>
+
+  <div class="btn-group">
+    <button id="btn-yes" onclick="goLove()">💖 Em yêu anh nhé!</button>
+    <button id="btn-no" onclick="noClick()">Không 🙈</button>
+  </div>
+</div>
+
+<!-- SCENE 2 -->
+<div id="scene2">
+  <div class="glow-ring" style="animation-delay:0s"></div>
+  <div class="glow-ring" style="animation-delay:1s"></div>
+  <div class="glow-ring" style="animation-delay:2s"></div>
+  <div class="love-msg">
+    <span class="big-heart">❤️</span>
+    <h1>Em yêu anh rồi~</h1>
+    <p>💌 Anh biết em sẽ yêu anh mà :)))))) 💌</p>
+  </div>
+</div>
+
+<script>
+// ── Custom cursor ──
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top  = e.clientY + 'px';
+});
+
+// ── Sparkle background ──
+const sparkleBg = document.getElementById('sparkleBg');
+for (let i = 0; i < 40; i++) {
+  const s = document.createElement('div');
+  s.className = 'sp';
+  const size = Math.random() * 5 + 2;
+  s.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}%; top:${Math.random()*100}%;
+    animation-delay:${Math.random()*3}s;
+    animation-duration:${1.8 + Math.random()*2}s;
+  `;
+  sparkleBg.appendChild(s);
+}
+
+// ── Floating hearts scene 1 ──
+const hearts = ['💕','💗','💓','💞','🌸','✨','💝','🌷'];
+function spawnHeart() {
+  const h = document.createElement('div');
+  h.className = 'float-heart';
+  h.textContent = hearts[Math.floor(Math.random()*hearts.length)];
+  const left = Math.random() * 100;
+  const dur  = 5 + Math.random() * 6;
+  const drift = (Math.random() - 0.5) * 120;
+  const size  = 12 + Math.random() * 18;
+  h.style.cssText = `
+    left:${left}vw; bottom:-40px; font-size:${size}px;
+    --drift:${drift}px;
+    animation-duration:${dur}s;
+  `;
+  document.getElementById('scene1').appendChild(h);
+  setTimeout(() => h.remove(), dur * 1000);
+}
+setInterval(spawnHeart, 400);
+
+// ── Bear reactions ──
+const bears = ['🐻','🐻‍❄️','🧸','🐼'];
+let bearIdx = 0;
+const mainBear = document.getElementById('mainBear');
+
+// ── NO button ──
+let noCount = 0;
+const btnYes = document.getElementById('btn-yes');
+const noTexts = ['Không 🙈','Thật không? 😢','Nghĩ lại đi 🥺','Anh buồn lắm 😭','Nói lại nào 💔','Nhìn anh đây này… 🐻','Không được đâu! 💕'];
+
+function noClick() {
+  noCount++;
+  // Grow YES button
+  const scale = 1 + noCount * 0.18;
+  btnYes.style.transform = `scale(${scale})`;
+  btnYes.style.animation = 'none';
+  void btnYes.offsetWidth;
+  btnYes.style.animation = 'pulse 1.5s ease-in-out infinite';
+
+  // Change NO text
+  const btnNo = document.getElementById('btn-no');
+  btnNo.textContent = noTexts[Math.min(noCount, noTexts.length-1)];
+
+  // Bear changes
+  mainBear.textContent = bears[noCount % bears.length];
+
+  // Burst click effect
+  spawnBurst(event);
+}
+
+function spawnBurst(e) {
+  const x = e ? e.clientX : window.innerWidth/2;
+  const y = e ? e.clientY : window.innerHeight/2;
+  for (let i = 0; i < 8; i++) {
+    const el = document.createElement('div');
+    el.className = 'click-burst';
+    el.textContent = ['💔','😢','🥺','💕'][Math.floor(Math.random()*4)];
+    const angle = (i / 8) * Math.PI * 2;
+    const dist  = 60 + Math.random() * 60;
+    el.style.cssText = `
+      left:${x}px; top:${y}px;
+      --bx:${Math.cos(angle)*dist}px;
+      --by:${Math.sin(angle)*dist}px;
+    `;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 800);
+  }
+}
+
+// ── YES → Heart rain ──
+function goLove() {
+  const s1 = document.getElementById('scene1');
+  const s2 = document.getElementById('scene2');
+
+  // Burst YES button
+  const rect = btnYes.getBoundingClientRect();
+  for (let i = 0; i < 20; i++) {
+    const el = document.createElement('div');
+    el.className = 'click-burst';
+    el.textContent = ['💖','💗','💓','💞','✨','🌸'][Math.floor(Math.random()*6)];
+    el.style.fontSize = (16 + Math.random()*14) + 'px';
+    const angle = (i / 20) * Math.PI * 2;
+    const dist  = 80 + Math.random() * 100;
+    el.style.cssText = `
+      left:${rect.left + rect.width/2}px; top:${rect.top + rect.height/2}px;
+      --bx:${Math.cos(angle)*dist}px;
+      --by:${Math.sin(angle)*dist}px;
+      animation-duration:1.2s;
+    `;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1200);
+  }
+
+  setTimeout(() => {
+    s1.style.opacity = '0';
+    s1.style.pointerEvents = 'none';
+    setTimeout(() => { s1.style.display='none'; s2.classList.add('active'); startRain(); }, 800);
+  }, 300);
+}
+
+// ── Heart rain scene 2 ──
+const rainHearts = ['❤️','💖','💗','💓','💞','💝','🌸','💕','✨','🌷','💘'];
+function startRain() {
+  for (let i = 0; i < 60; i++) {
+    spawnRainHeart(i * 80);
+  }
+}
+function spawnRainHeart(extraDelay = 0) {
+  const h = document.createElement('div');
+  h.className = 'rain-heart';
+  h.textContent = rainHearts[Math.floor(Math.random()*rainHearts.length)];
+  const size = 18 + Math.random() * 28;
+  const dur  = 3 + Math.random() * 5;
+  const del  = extraDelay / 1000 + Math.random() * 4;
+  h.style.cssText = `
+    left:${Math.random()*102}vw;
+    --s:${size}px; --dur:${dur}s; --del:-${del}s;
+  `;
+  document.getElementById('scene2').appendChild(h);
+  // Loop
+  h.addEventListener('animationiteration', () => {
+    h.style.left = Math.random()*102 + 'vw';
+  });
+}
+</script>
+</body>
+</html>
